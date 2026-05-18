@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finals Schedule — Nile University</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cherry:      #670626;
+      --cherry-lt:   #8a1a3d;
+      --cherry-pale: #f5e8ec;
+      --cherry-mist: #fdf0f3;
+      --matcha:      #BAD797;
+      --matcha-dk:   #8ab87a;
+      --matcha-pale: #eef6e8;
+      --matcha-mist: #f5faf0;
+      --cream:       #fdfaf7;
+      --sand:        #f0ebe3;
+      --text:        #2d1a20;
+      --text2:       #6b4a54;
+      --text3:       #9e7a84;
+      --gold:        #b8975a;
+      --gold-lt:     #d4b07a;
+      --glass-white:  rgba(255,255,255,0.72);
+      --glass-cherry: rgba(103,6,38,0.07);
+      --glass-matcha: rgba(186,215,151,0.35);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.6s var(--ease-out), color 0.6s var(--ease-out);
+    }
+
+    /* ── PANIC MODE body state ── */
+    body.panic-mode {
+      --cherry:      #4a6741;
+      --cherry-lt:   #5a7a50;
+      --cherry-pale: #eaf4e6;
+      --cherry-mist: #f3faf0;
+      --text:        #1e2d1c;
+      --text2:       #4a6441;
+      --text3:       #7a9474;
+    }
+    body.panic-mode .bg-canvas {
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 10%, rgba(138,184,122,0.45) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 80%, rgba(103,6,38,0.04) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 60% at 50% 50%, rgba(234,244,230,0.7) 0%, transparent 70%),
+        #f5faf2;
+    }
+    body.panic-mode h1 { color: var(--cherry); }
+
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 10%, rgba(186,215,151,0.38) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 80%, rgba(103,6,38,0.09) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 60% at 50% 50%, rgba(253,240,243,0.6) 0%, transparent 70%),
+        #fdfaf7;
+      transition: background 0.8s var(--ease-out);
+    }
+    .bg-canvas::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4; pointer-events: none;
+    }
+
+    .page-wrap {
+      position: relative; z-index: 1;
+      max-width: 860px; margin: 0 auto;
+      padding: 0 1.5rem 8rem;
+    }
+
+    /* ══ HEADER ══════════════════════════════════════════════ */
+    header { text-align: center; padding: 5rem 0 2.5rem; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      background: var(--glass-matcha);
+      border: 1px solid rgba(138,184,122,0.35);
+      border-radius: 999px;
+      padding: 0.35rem 1.2rem;
+      font-size: 0.58rem; font-weight: 400;
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: #4a7a30;
+      margin-bottom: 1.8rem;
+      backdrop-filter: blur(8px);
+      animation: fadeDown 0.7s var(--ease-out) both;
+    }
+    .eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--matcha-dk); }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(3.2rem, 8vw, 6rem);
+      line-height: 0.95;
+      color: var(--cherry);
+      margin-bottom: 0.8rem;
+      animation: fadeUp 0.9s var(--ease-out) 0.1s both;
+      transition: color 0.6s var(--ease-out);
+    }
+    h1 em { font-style: italic; color: var(--text); opacity: 0.75; }
+
+    .subtitle {
+      font-size: 0.7rem; font-weight: 300;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--text3);
+      animation: fadeUp 0.9s var(--ease-out) 0.2s both;
+    }
+    .petals {
+      display: flex; justify-content: center; gap: 0.6rem;
+      margin: 1.6rem 0 0;
+      animation: fadeUp 0.9s var(--ease-out) 0.3s both;
+    }
+    .petal { font-size: 0.9rem; opacity: 0.35; animation: float 4s ease-in-out infinite; }
+    .petal:nth-child(2) { animation-delay: 0.8s; }
+    .petal:nth-child(3) { animation-delay: 1.6s; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+    /* ══ STICKY SEARCH BAR ════════════════════════════════════ */
+    .search-sticky-wrap { position: sticky; top: 1rem; z-index: 100; margin-bottom: 2.5rem; animation: fadeUp 0.9s var(--ease-out) 0.35s both; }
+
+    .search-glass {
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(20px) saturate(1.6);
+      -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      border: 1px solid rgba(103,6,38,0.12);
+      border-radius: 20px;
+      padding: 1.4rem 1.6rem;
+      box-shadow: 0 4px 24px rgba(103,6,38,0.08), 0 1px 0 rgba(255,255,255,0.9) inset, 0 -1px 0 rgba(103,6,38,0.05) inset;
+      transition: box-shadow 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+    }
+    .search-glass:focus-within { border-color: rgba(103,6,38,0.28); box-shadow: 0 8px 40px rgba(103,6,38,0.12), 0 1px 0 rgba(255,255,255,0.9) inset; }
+
+    .search-row { display: flex; gap: 0.75rem; align-items: center; }
+    .input-shell {
+      flex: 1; position: relative;
+      background: rgba(103,6,38,0.04);
+      border: 1px solid rgba(103,6,38,0.1);
+      border-radius: 12px;
+      transition: border-color 0.3s var(--ease-out), background 0.3s var(--ease-out);
+    }
+    .input-shell:focus-within { border-color: rgba(103,6,38,0.3); background: rgba(103,6,38,0.02); }
+    .input-icon {
+      position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 1.1rem; color: var(--cherry); opacity: 0.5; pointer-events: none;
+    }
+    input[type="text"] {
+      width: 100%; padding: 0.85rem 1rem 0.85rem 2.4rem;
+      background: transparent; border: none; outline: none;
+      font-family: 'Josefin Sans', sans-serif; font-weight: 300;
+      font-size: 0.88rem; letter-spacing: 0.1em; color: var(--text);
+    }
+    input[type="text"]::placeholder { color: var(--text3); opacity: 0.6; }
+
+    .btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .search-btn {
+      padding: 0.85rem 1.8rem;
+      background: var(--cherry);
+      color: #fdf0f3;
+      border: none; border-radius: 12px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.62rem; font-weight: 400; letter-spacing: 0.28em;
+      text-transform: uppercase; cursor: pointer;
+      transition: transform 0.2s var(--ease-out), background 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+      box-shadow: 0 2px 12px rgba(103,6,38,0.25);
+      white-space: nowrap;
+    }
+    .search-btn:hover { background: var(--cherry-lt); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(103,6,38,0.3); }
+    .search-btn:active { transform: scale(0.97) translateY(0); }
+
+    /* ── PANIC BUTTON ── */
+    .panic-btn {
+      padding: 0.85rem 1.4rem;
+      background: transparent;
+      color: var(--text3);
+      border: 1px dashed rgba(103,6,38,0.2);
+      border-radius: 12px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.58rem; font-weight: 400; letter-spacing: 0.22em;
+      text-transform: uppercase; cursor: pointer;
+      transition: all 0.3s var(--ease-out);
+      white-space: nowrap;
+      display: none;
+    }
+    .panic-btn.visible { display: block; }
+    .panic-btn:hover { background: rgba(103,6,38,0.05); color: var(--cherry); border-color: rgba(103,6,38,0.4); border-style: solid; transform: translateY(-1px); }
+    body.panic-mode .panic-btn { background: rgba(90,122,80,0.12); color: #4a6741; border-color: rgba(90,122,80,0.4); border-style: solid; }
+
+    /* ── COMPARE TAB ── */
+    .mode-tabs {
+      display: flex; gap: 0.5rem; margin-bottom: 1rem;
+    }
+    .mode-tab {
+      padding: 0.4rem 1.1rem;
+      background: transparent;
+      border: 1px solid rgba(103,6,38,0.15);
+      border-radius: 999px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.56rem; font-weight: 400; letter-spacing: 0.22em;
+      text-transform: uppercase; cursor: pointer; color: var(--text3);
+      transition: all 0.25s var(--ease-out);
+    }
+    .mode-tab.active { background: var(--cherry); color: #fdf0f3; border-color: var(--cherry); }
+    .mode-tab:not(.active):hover { border-color: rgba(103,6,38,0.3); color: var(--text2); }
+
+    .compare-row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-top: 0.8rem; }
+    .compare-row .input-shell { flex: 1; min-width: 140px; }
+
+    #status {
+      margin-top: 0.9rem;
+      font-size: 0.66rem; letter-spacing: 0.12em;
+      min-height: 1.1rem;
+      transition: opacity 0.3s;
+    }
+    #status.error   { color: var(--cherry); }
+    #status.loading { color: var(--text3); }
+    #status.ok      { color: #4a7a30; }
+
+    /* ══ SHIMMER ══════════════════════════════════════════════ */
+    @keyframes shimmer { 0% { background-position: -600px 0; } 100% { background-position: 600px 0; } }
+    .shimmer-card {
+      border-radius: 16px; overflow: hidden; margin-bottom: 0.75rem; height: 76px;
+      background: linear-gradient(90deg, rgba(103,6,38,0.04) 25%, rgba(103,6,38,0.08) 37%, rgba(103,6,38,0.04) 63%);
+      background-size: 600px 100%;
+      animation: shimmer 1.4s ease infinite;
+    }
+
+    /* ══ CAUTION BANNER ══════════════════════════════════════ */
+    .caution-banner {
+      position: relative; display: flex; align-items: flex-start; gap: 1.1rem;
+      background: rgba(184,151,90,0.08);
+      border: 1px solid rgba(184,151,90,0.25);
+      border-radius: 14px; padding: 1.2rem 1.5rem; margin-bottom: 2rem;
+      animation: fadeUp 0.7s var(--ease-out) 0.4s both;
+    }
+    .caution-banner::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: linear-gradient(180deg, var(--gold), transparent); border-radius: 14px 0 0 14px; opacity: 0.6; }
+    .caution-icon { font-size: 0.85rem; line-height: 2; flex-shrink: 0; color: var(--gold); opacity: 0.7; }
+    .caution-body { display: flex; flex-direction: column; gap: 0.35rem; }
+    .caution-title { font-weight: 400; font-size: 0.56rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); }
+    .caution-text { font-size: 0.74rem; font-weight: 300; color: var(--text2); line-height: 1.75; }
+    .caution-text strong { color: var(--text); font-weight: 400; }
+
+    /* ══ SECTION DIVIDER ══════════════════════════════════════ */
+    .sec-div { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .sec-div-text { font-size: 0.56rem; font-weight: 400; letter-spacing: 0.35em; text-transform: uppercase; color: var(--text3); white-space: nowrap; }
+    .sec-div-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(103,6,38,0.15), transparent); }
+
+    /* ══ BURNOUT ALERT ══════════════════════════════════════ */
+    .burnout-wrap { margin-bottom: 2rem; }
+    .burnout-card { display: flex; align-items: flex-start; gap: 1.2rem; border-radius: 16px; padding: 1.4rem 1.6rem; border: 1px solid; position: relative; overflow: hidden; transition: transform 0.3s var(--ease-out); }
+    .burnout-card:hover { transform: translateY(-2px); }
+    .burnout-card.warn { background: linear-gradient(135deg, rgba(103,6,38,0.06), rgba(103,6,38,0.03)); border-color: rgba(103,6,38,0.2); }
+    .burnout-card.caution { background: linear-gradient(135deg, rgba(184,151,90,0.08), rgba(184,151,90,0.04)); border-color: rgba(184,151,90,0.25); }
+    .burnout-card.ok { background: linear-gradient(135deg, rgba(138,184,122,0.12), rgba(138,184,122,0.05)); border-color: rgba(138,184,122,0.3); }
+    .burnout-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; border-radius: 16px 0 0 16px; }
+    .burnout-card.warn::before { background: var(--cherry); }
+    .burnout-card.caution::before { background: var(--gold); }
+    .burnout-card.ok::before { background: var(--matcha-dk); }
+    .burnout-icon-wrap { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .burnout-card.warn .burnout-icon-wrap { background: rgba(103,6,38,0.1); color: var(--cherry); }
+    .burnout-card.caution .burnout-icon-wrap { background: rgba(184,151,90,0.15); color: var(--gold); }
+    .burnout-card.ok .burnout-icon-wrap { background: rgba(138,184,122,0.2); color: #4a7a30; }
+    .burnout-body { flex: 1; }
+    .burnout-title { font-size: 0.58rem; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase; margin-bottom: 0.35rem; }
+    .burnout-card.warn .burnout-title { color: var(--cherry); }
+    .burnout-card.caution .burnout-title { color: var(--gold); }
+    .burnout-card.ok .burnout-title { color: #4a7a30; }
+    .burnout-msg { font-size: 0.8rem; font-weight: 300; color: var(--text2); line-height: 1.65; }
+    .burnout-tips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+    .burnout-tip { font-size: 0.58rem; letter-spacing: 0.08em; padding: 0.2rem 0.7rem; border-radius: 999px; background: rgba(255,255,255,0.7); border: 1px solid rgba(103,6,38,0.1); color: var(--text2); }
+
+    /* ══ RESULT HEADER ════════════════════════════════════════ */
+    .result-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.2rem; }
+    .result-title { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.4rem; font-style: italic; color: var(--text2); }
+    .result-title span { color: var(--cherry); font-style: normal; font-weight: 300; }
+    .result-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .badge { font-size: 0.56rem; font-weight: 400; letter-spacing: 0.18em; padding: 0.25rem 0.9rem; border-radius: 999px; background: rgba(186,215,151,0.4); color: #3d6b26; border: 1px solid rgba(138,184,122,0.4); text-transform: uppercase; }
+    .btn-ics { padding: 0.55rem 1.2rem; background: rgba(103,6,38,0.07); color: var(--cherry); border: 1px solid rgba(103,6,38,0.18); border-radius: 999px; font-family: 'Josefin Sans', sans-serif; font-size: 0.58rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: background 0.2s var(--ease-out), transform 0.2s var(--ease-out); }
+    .btn-ics:hover { background: rgba(103,6,38,0.12); transform: translateY(-1px); }
+
+    /* ══ EXAM CARDS ═══════════════════════════════════════════ */
+    .exam-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2.5rem; }
+    .exam-card {
+      background: var(--glass-white); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(103,6,38,0.1); border-radius: 16px; padding: 1.3rem 1.5rem;
+      display: grid; grid-template-columns: 2.5rem 1fr auto auto; align-items: center; gap: 1.1rem;
+      box-shadow: 0 2px 12px rgba(103,6,38,0.06), 0 1px 0 rgba(255,255,255,0.9) inset;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+      cursor: default; opacity: 0; transform: translateY(16px);
+    }
+    .exam-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out); }
+    .exam-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(103,6,38,0.1), 0 1px 0 rgba(255,255,255,0.9) inset; border-color: rgba(103,6,38,0.18); }
+    .exam-card.next-exam { background: linear-gradient(135deg, rgba(103,6,38,0.06), rgba(253,240,243,0.9)); border-color: rgba(103,6,38,0.22); box-shadow: 0 4px 20px rgba(103,6,38,0.1), 0 1px 0 rgba(255,255,255,0.9) inset; }
+
+    /* Shared exam tag */
+    .exam-card.shared-exam { border-color: rgba(138,184,122,0.4); background: linear-gradient(135deg, rgba(138,184,122,0.08), rgba(255,255,255,0.9)); }
+    .shared-tag { font-size: 0.44rem; letter-spacing: 0.2em; text-transform: uppercase; color: #3d6b26; background: rgba(138,184,122,0.2); border: 1px solid rgba(138,184,122,0.4); border-radius: 999px; padding: 0.1rem 0.55rem; margin-left: 0.5rem; }
+
+    .card-num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.5rem; color: var(--cherry); opacity: 0.25; text-align: center; line-height: 1; }
+    .card-course { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+    .course-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cherry); }
+    .next-pip { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--cherry); flex-shrink: 0; animation: pulse-pip 1.5s ease-in-out infinite; }
+    @keyframes pulse-pip { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(0.7); } }
+    .next-label { font-size: 0.46rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cherry); background: rgba(103,6,38,0.08); border: 1px solid rgba(103,6,38,0.18); border-radius: 999px; padding: 0.1rem 0.55rem; }
+    .urgency-pill { display: inline-block; font-size: 0.46rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; padding: 0.12rem 0.6rem; border-radius: 999px; border: 1px solid; }
+    .urgency-pill.critical { color: var(--cherry); border-color: rgba(103,6,38,0.3); background: rgba(103,6,38,0.07); }
+    .urgency-pill.high     { color: #8a6a20; border-color: rgba(184,151,90,0.4); background: rgba(184,151,90,0.1); }
+    .urgency-pill.medium   { color: var(--text2); border-color: rgba(107,74,84,0.2); background: rgba(107,74,84,0.04); }
+    .urgency-pill.low      { color: #3d6b26; border-color: rgba(138,184,122,0.4); background: rgba(138,184,122,0.1); }
+    .card-date { display: flex; flex-direction: column; gap: 0.2rem; }
+    .date-main { font-size: 0.78rem; font-weight: 300; color: var(--text); }
+    .date-time { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.88rem; color: var(--text3); }
+    .date-dur { font-size: 0.5rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text3); opacity: 0.6; }
+    .card-cd { text-align: right; min-width: 110px; }
+    .cd-label { font-size: 0.48rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text3); opacity: 0.55; display: block; margin-bottom: 0.12rem; }
+    .cd-value { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; color: var(--text3); display: block; }
+    .cd-wrap.state-today   .cd-value { color: var(--cherry); font-weight: 500; }
+    .cd-wrap.state-tomorrow .cd-value { color: var(--gold); }
+    .cd-wrap.state-upcoming .cd-value { color: #4a7a30; }
+    .cd-wrap.state-passed  .cd-value { opacity: 0.35; font-size: 0.75rem; font-style: normal; }
+    .cd-wrap.state-live    .cd-value { color: var(--cherry); font-style: normal; }
+    .cd-wrap.state-live    .cd-label { color: var(--cherry); opacity: 0.8; }
+
+    /* ══ HEATMAP ══════════════════════════════════════════════ */
+    .heatmap-shell { background: var(--glass-white); backdrop-filter: blur(12px); border: 1px solid rgba(103,6,38,0.1); border-radius: 20px; padding: 1.6rem 1.8rem; margin-bottom: 2rem; box-shadow: 0 2px 16px rgba(103,6,38,0.06); }
+    .hm-grid { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+    .hm-day { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; flex: 1; min-width: 48px; }
+    .hm-cell { width: 100%; aspect-ratio: 1; border-radius: 10px; border: 1px solid; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; position: relative; transition: transform 0.25s var(--ease-out); cursor: default; }
+    .hm-cell:hover { transform: scale(1.08); }
+    .hm-cell.level-0 { background: rgba(103,6,38,0.03); border-color: rgba(103,6,38,0.08); color: var(--text3); opacity: 0.5; }
+    .hm-cell.level-1 { background: rgba(186,215,151,0.3); border-color: rgba(138,184,122,0.4); color: #3d6b26; }
+    .hm-cell.level-2 { background: rgba(184,151,90,0.15); border-color: rgba(184,151,90,0.4); color: #8a6a20; }
+    .hm-cell.level-3 { background: rgba(103,6,38,0.12); border-color: rgba(103,6,38,0.3); color: var(--cherry); }
+    .hm-count { position: absolute; top: 3px; right: 5px; font-family: 'Josefin Sans', sans-serif; font-size: 0.44rem; font-weight: 400; opacity: 0.7; }
+    .hm-label { font-size: 0.46rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); opacity: 0.55; text-align: center; }
+    .hm-legend { display: flex; gap: 1.2rem; margin-top: 1.2rem; flex-wrap: wrap; align-items: center; }
+    .hm-leg-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.5rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text3); opacity: 0.6; }
+    .hm-dot { width: 8px; height: 8px; border-radius: 3px; }
+    .hm-dot.level-0 { background: rgba(103,6,38,0.08); }
+    .hm-dot.level-1 { background: rgba(138,184,122,0.6); }
+    .hm-dot.level-2 { background: rgba(184,151,90,0.6); }
+    .hm-dot.level-3 { background: rgba(103,6,38,0.5); }
+
+    /* ══ RECOVERY CARDS ══════════════════════════════════════ */
+    .recovery-wrap { margin-bottom: 2rem; }
+    .rc { display: flex; align-items: stretch; background: var(--glass-white); border: 1px solid rgba(103,6,38,0.09); border-radius: 14px; overflow: hidden; margin-bottom: 0.6rem; box-shadow: 0 2px 10px rgba(103,6,38,0.05); transition: transform 0.3s var(--ease-out); }
+    .rc:hover { transform: translateY(-2px); }
+    .rc-accent { width: 3px; flex-shrink: 0; }
+    .rc.tight  .rc-accent { background: var(--cherry); }
+    .rc.normal .rc-accent { background: var(--gold); }
+    .rc.rest   .rc-accent { background: var(--matcha-dk); }
+    .rc-gap { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 62px; padding: 1rem 0.75rem; border-right: 1px solid rgba(103,6,38,0.08); flex-shrink: 0; }
+    .rc-gap-num { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 2rem; line-height: 1; }
+    .rc.tight  .rc-gap-num { color: var(--cherry); }
+    .rc.normal .rc-gap-num { color: var(--gold); }
+    .rc.rest   .rc-gap-num { color: var(--matcha-dk); }
+    .rc-gap-unit { font-size: 0.46rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text3); opacity: 0.5; margin-top: 0.1rem; }
+    .rc-body { flex: 1; padding: 0.95rem 1.3rem; display: flex; flex-direction: column; gap: 0.28rem; justify-content: center; }
+    .rc-between { font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text3); opacity: 0.55; }
+    .rc-between strong { color: var(--text2); font-weight: 400; opacity: 1; }
+    .rc-advice { font-size: 0.77rem; font-weight: 300; color: var(--text2); line-height: 1.65; }
+    .rc-advice em { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--text3); }
+
+    /* ══ EMOTIONAL CARD ══════════════════════════════════════ */
+    .emotional-wrap { margin-bottom: 2.5rem; }
+    .emotional-card { background: linear-gradient(135deg, rgba(186,215,151,0.25), rgba(255,255,255,0.7)); border: 1px solid rgba(138,184,122,0.35); border-radius: 20px; padding: 1.6rem 1.8rem; display: flex; align-items: flex-start; gap: 1.4rem; position: relative; overflow: hidden; box-shadow: 0 2px 16px rgba(138,184,122,0.12); }
+    .emotional-card::after { content: ''; position: absolute; bottom: -20px; right: -15px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(186,215,151,0.3) 0%, transparent 70%); pointer-events: none; }
+    .emotional-glyph { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2.4rem; line-height: 1; color: var(--matcha-dk); opacity: 0.6; flex-shrink: 0; }
+    .emotional-body { display: flex; flex-direction: column; gap: 0.4rem; }
+    .emotional-headline { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.25rem; color: var(--text); line-height: 1.35; }
+    .emotional-detail { font-size: 0.76rem; font-weight: 300; color: var(--text2); line-height: 1.7; }
+
+    /* ══ COMPARE SECTION ════════════════════════════════════════ */
+    .compare-wrap { margin-bottom: 2rem; }
+
+    .compare-summary {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .cmp-stat {
+      background: var(--glass-white); border: 1px solid rgba(103,6,38,0.1);
+      border-radius: 14px; padding: 1rem 1.2rem;
+      display: flex; flex-direction: column; gap: 0.3rem;
+      box-shadow: 0 2px 10px rgba(103,6,38,0.05);
+    }
+    .cmp-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; line-height: 1; }
+    .cmp-stat-num.shared { color: var(--matcha-dk); }
+    .cmp-stat-num.study  { color: var(--gold); }
+    .cmp-stat-num.warn   { color: var(--cherry); }
+    .cmp-stat-label { font-size: 0.5rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text3); }
+    .cmp-stat-sub { font-size: 0.64rem; color: var(--text2); line-height: 1.5; margin-top: 0.2rem; }
+
+    .cmp-timeline { display: flex; flex-direction: column; gap: 0.6rem; }
+    .cmp-day-block {
+      background: var(--glass-white); border: 1px solid rgba(103,6,38,0.1);
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 2px 10px rgba(103,6,38,0.05);
+    }
+    .cmp-day-header {
+      padding: 0.7rem 1.2rem;
+      background: rgba(103,6,38,0.03);
+      border-bottom: 1px solid rgba(103,6,38,0.08);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .cmp-day-name { font-size: 0.64rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text2); }
+    .cmp-day-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .cmp-tag { font-size: 0.44rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid; }
+    .cmp-tag.shared-day { color: #3d6b26; border-color: rgba(138,184,122,0.5); background: rgba(138,184,122,0.12); }
+    .cmp-tag.burnout-day { color: var(--cherry); border-color: rgba(103,6,38,0.3); background: rgba(103,6,38,0.07); }
+    .cmp-tag.study-day { color: #8a6a20; border-color: rgba(184,151,90,0.4); background: rgba(184,151,90,0.1); }
+    .cmp-exams { display: flex; flex-direction: column; }
+    .cmp-exam-row {
+      display: flex; align-items: center; gap: 0.8rem;
+      padding: 0.75rem 1.2rem;
+      border-bottom: 1px solid rgba(103,6,38,0.05);
+    }
+    .cmp-exam-row:last-child { border-bottom: none; }
+    .cmp-who { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.52rem; font-weight: 400; letter-spacing: 0.05em; flex-shrink: 0; }
+    .cmp-who.a { background: rgba(103,6,38,0.1); color: var(--cherry); }
+    .cmp-who.b { background: rgba(184,151,90,0.18); color: #8a6a20; }
+    .cmp-who.both { background: rgba(138,184,122,0.2); color: #3d6b26; }
+    .cmp-exam-course { font-size: 0.7rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); flex: 1; }
+    .cmp-exam-time { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.82rem; color: var(--text3); }
+    .cmp-study-suggestion {
+      padding: 0.9rem 1.2rem;
+      background: rgba(186,215,151,0.12);
+      border-top: 1px dashed rgba(138,184,122,0.35);
+      display: flex; align-items: flex-start; gap: 0.8rem;
+    }
+    .cmp-study-icon { font-size: 0.75rem; color: var(--matcha-dk); flex-shrink: 0; line-height: 1.8; }
+    .cmp-study-text { font-size: 0.7rem; font-weight: 300; color: var(--text2); line-height: 1.6; }
+    .cmp-burnout-alert {
+      margin-top: 1rem;
+      padding: 1.1rem 1.4rem;
+      background: rgba(103,6,38,0.05);
+      border: 1px solid rgba(103,6,38,0.18);
+      border-radius: 14px;
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .cmp-burnout-icon { color: var(--cherry); font-size: 0.9rem; flex-shrink: 0; line-height: 1.8; }
+    .cmp-burnout-text { font-size: 0.75rem; font-weight: 300; color: var(--text2); line-height: 1.65; }
+    .cmp-burnout-text strong { color: var(--text); font-weight: 400; }
+
+    /* ══ PANIC MODE OVERLAY ══════════════════════════════════ */
+    .panic-overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(240,248,234,0.97);
+      backdrop-filter: blur(20px) saturate(1.5);
+      -webkit-backdrop-filter: blur(20px) saturate(1.5);
+      overflow-y: auto;
+      padding: 2rem 1.5rem 6rem;
+      animation: panicIn 0.5s var(--ease-out) both;
+    }
+    @keyframes panicIn { from { opacity:0; transform:scale(0.97); } to { opacity:1; transform:scale(1); } }
+    .panic-overlay.active { display: block; }
+
+    .panic-inner { max-width: 520px; margin: 0 auto; }
+
+    .panic-close {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: none; border: 1px solid rgba(90,122,80,0.3); border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.55rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: #4a6741; cursor: pointer;
+      margin-bottom: 2.5rem; transition: all 0.25s var(--ease-out);
+    }
+    .panic-close:hover { background: rgba(90,122,80,0.08); }
+
+    .panic-breathe {
+      text-align: center; margin-bottom: 2.5rem;
+    }
+    .panic-breathe-ring {
+      width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem;
+      border: 2px solid rgba(90,122,80,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 0.7rem; color: #4a6741; letter-spacing: 0.1em;
+      animation: breatheRing 4s ease-in-out infinite;
+    }
+    @keyframes breatheRing {
+      0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(90,122,80,0.2); }
+      50%      { transform: scale(1.08); box-shadow: 0 0 0 12px rgba(90,122,80,0); }
+    }
+    .panic-heading {
+      font-family: 'Cormorant Garamond', serif; font-weight: 300;
+      font-size: 2.2rem; color: #2d4a28; line-height: 1.2; margin-bottom: 0.4rem;
+    }
+    .panic-sub { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: #6b8a64; }
+
+    .panic-next-exam {
+      background: rgba(255,255,255,0.7); border: 1px solid rgba(90,122,80,0.25);
+      border-radius: 18px; padding: 1.6rem 1.8rem; margin-bottom: 1.2rem;
+      box-shadow: 0 4px 20px rgba(90,122,80,0.1);
+    }
+    .panic-next-label { font-size: 0.5rem; letter-spacing: 0.3em; text-transform: uppercase; color: #6b8a64; margin-bottom: 0.8rem; display: block; }
+    .panic-next-course { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: #2d4a28; line-height: 1.2; margin-bottom: 0.4rem; }
+    .panic-next-when { font-size: 0.76rem; color: #6b8a64; font-weight: 300; }
+    .panic-next-cd { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: #4a6741; margin-top: 0.3rem; }
+
+    .panic-section { margin-bottom: 1.2rem; }
+    .panic-section-title { font-size: 0.5rem; letter-spacing: 0.3em; text-transform: uppercase; color: #6b8a64; margin-bottom: 0.7rem; display: block; }
+
+    .panic-priority-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .panic-priority {
+      display: flex; align-items: center; gap: 0.9rem;
+      background: rgba(255,255,255,0.65); border: 1px solid rgba(90,122,80,0.2);
+      border-radius: 12px; padding: 0.9rem 1.1rem;
+    }
+    .panic-prio-num { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-style: italic; color: #4a6741; opacity: 0.5; flex-shrink: 0; width: 1.5rem; text-align: center; line-height: 1; }
+    .panic-prio-body { flex: 1; }
+    .panic-prio-course { font-size: 0.68rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: #2d4a28; }
+    .panic-prio-when { font-size: 0.62rem; font-weight: 300; color: #6b8a64; margin-top: 0.15rem; }
+    .panic-prio-action { font-size: 0.66rem; font-weight: 300; color: #4a6741; margin-top: 0.25rem; line-height: 1.5; }
+
+    .panic-wellbeing { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .panic-well-card {
+      background: rgba(255,255,255,0.65); border: 1px solid rgba(90,122,80,0.2);
+      border-radius: 12px; padding: 0.9rem 1rem;
+      display: flex; align-items: center; gap: 0.7rem;
+    }
+    .panic-well-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .panic-well-label { font-size: 0.62rem; font-weight: 300; color: #4a6741; line-height: 1.45; }
+    .panic-well-label strong { display: block; font-weight: 400; color: #2d4a28; font-size: 0.66rem; }
+
+    .panic-message {
+      text-align: center; padding: 1.6rem 1.8rem;
+      background: rgba(255,255,255,0.5); border: 1px solid rgba(90,122,80,0.2);
+      border-radius: 18px; margin-top: 1.2rem;
+    }
+    .panic-message-text { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 1.15rem; color: #2d4a28; line-height: 1.7; }
+    .panic-message-attr { font-size: 0.5rem; letter-spacing: 0.2em; text-transform: uppercase; color: #6b8a64; margin-top: 0.8rem; display: block; }
+
+    /* ══ CONTACT ══════════════════════════════════════════════ */
+    .contact-wrap { margin-top: 4rem; }
+    .contact-card { background: var(--glass-white); backdrop-filter: blur(12px); border: 1px solid rgba(103,6,38,0.1); border-radius: 20px; padding: 2rem 2.2rem; position: relative; overflow: hidden; box-shadow: 0 2px 16px rgba(103,6,38,0.06); }
+    .contact-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: linear-gradient(180deg, var(--cherry), var(--matcha-dk)); border-radius: 20px 0 0 20px; opacity: 0.5; }
+    .contact-top { display: flex; align-items: flex-start; gap: 1.4rem; margin-bottom: 1.6rem; flex-wrap: wrap; }
+    .contact-avatar { width: 52px; height: 52px; border-radius: 12px; background: linear-gradient(135deg, rgba(103,6,38,0.1), rgba(186,215,151,0.2)); border: 1px solid rgba(103,6,38,0.12); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.1rem; color: var(--cherry); flex-shrink: 0; }
+    .contact-name { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.5rem; color: var(--text); line-height: 1.2; }
+    .contact-role { font-size: 0.58rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text3); margin-top: 0.3rem; }
+    .contact-divider { height: 1px; background: rgba(103,6,38,0.08); margin-bottom: 1.6rem; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.6rem; }
+    .contact-item { display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1rem; background: rgba(103,6,38,0.03); border: 1px solid rgba(103,6,38,0.08); border-radius: 12px; text-decoration: none; transition: background 0.2s var(--ease-out), transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out); cursor: default; }
+    a.contact-item { cursor: pointer; }
+    a.contact-item:hover { background: rgba(103,6,38,0.07); border-color: rgba(103,6,38,0.18); transform: translateY(-2px); }
+    .contact-icon { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.82rem; background: rgba(103,6,38,0.06); border: 1px solid rgba(103,6,38,0.1); color: var(--cherry); }
+    .contact-info { display: flex; flex-direction: column; gap: 0.12rem; min-width: 0; }
+    .contact-info-label { font-size: 0.5rem; font-weight: 400; color: var(--text3); letter-spacing: 0.22em; text-transform: uppercase; }
+    .contact-info-value { font-size: 0.74rem; font-weight: 300; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.03em; }
+    a.contact-item .contact-info-value { color: var(--cherry); }
+
+    footer { margin-top: 4rem; text-align: center; font-size: 0.56rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text3); opacity: 0.45; }
+
+    /* ══ ANIMATIONS ══════════════════════════════════════════ */
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    @media (max-width: 600px) {
+      .exam-card { grid-template-columns: 2rem 1fr; grid-template-rows: auto auto; }
+      .card-date { grid-column: 2; }
+      .card-cd   { grid-column: 1 / -1; text-align: left; border-top: 1px solid rgba(103,6,38,0.06); padding-top: 0.6rem; margin-top: 0.2rem; }
+      .panic-wellbeing { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-canvas"></div>
+
+<!-- ══ PANIC MODE OVERLAY ══════════════════════════════════════ -->
+<div class="panic-overlay" id="panic-overlay" role="dialog" aria-modal="true" aria-label="Panic mode — simplified exam view">
+  <div class="panic-inner">
+    <button class="panic-close" onclick="exitPanic()">← Back to full view</button>
+
+    <div class="panic-breathe">
+      <div class="panic-breathe-ring">breathe</div>
+      <div class="panic-heading">You've got this.</div>
+      <div class="panic-sub">One thing at a time — here's what actually matters right now</div>
+    </div>
+
+    <div id="panic-next-exam-block" class="panic-next-exam"></div>
+
+    <div class="panic-section">
+      <span class="panic-section-title">Top 3 priorities right now</span>
+      <div class="panic-priority-list" id="panic-priorities"></div>
+    </div>
+
+    <div class="panic-section">
+      <span class="panic-section-title">Take care of yourself</span>
+      <div class="panic-wellbeing">
+        <div class="panic-well-card">
+          <span class="panic-well-icon">💧</span>
+          <div class="panic-well-label"><strong>Drink water</strong>Right now. Seriously.</div>
+        </div>
+        <div class="panic-well-card">
+          <span class="panic-well-icon">😴</span>
+          <div class="panic-well-label"><strong>Sleep is studying</strong>Don't pull an all-nighter.</div>
+        </div>
+        <div class="panic-well-card">
+          <span class="panic-well-icon">🍽</span>
+          <div class="panic-well-label"><strong>Eat something</strong>Brain fuel is non-negotiable.</div>
+        </div>
+        <div class="panic-well-card">
+          <span class="panic-well-icon">🚶</span>
+          <div class="panic-well-label"><strong>5-min walk</strong>Clears your head, always.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panic-message">
+      <div class="panic-message-text" id="panic-message-text">You're not behind. You're exactly where you need to be.</div>
+      <span class="panic-message-attr">— This tool, believing in you</span>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- Header -->
+  <header>
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      Nile University · Spring 2026
+      <span class="eyebrow-dot"></span>
+    </div>
+    <h1>Finals <em>Schedule</em></h1>
+    <p class="subtitle">Enter your student ID to view your exam timetable</p>
+    <div class="petals">
+      <span class="petal">✿</span>
+      <span class="petal">✾</span>
+      <span class="petal">✿</span>
+    </div>
+  </header>
+
+  <!-- Sticky search -->
+  <div class="search-sticky-wrap">
+    <div class="search-glass">
+
+      <!-- Mode tabs -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" onclick="switchMode('single')">My Schedule</button>
+        <button class="mode-tab" onclick="switchMode('compare')">Compare with Friend</button>
+      </div>
+
+      <!-- Single mode -->
+      <div id="mode-single">
+        <div class="search-row">
+          <div class="input-shell">
+            <span class="input-icon">№</span>
+            <input type="text" id="sid-input"
+                   placeholder="Student ID — e.g. 221000002"
+                   maxlength="20" autocomplete="off" spellcheck="false"
+                   onkeydown="if(event.key==='Enter') lookup()" />
+          </div>
+          <div class="btn-row">
+            <button class="search-btn" onclick="lookup()">Look up</button>
+            <button class="panic-btn" id="panic-btn" onclick="enterPanic()">⬡ Panic Mode</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compare mode -->
+      <div id="mode-compare" style="display:none;">
+        <div class="compare-row">
+          <div class="input-shell">
+            <span class="input-icon">A</span>
+            <input type="text" id="cmp-id-a" placeholder="Your Student ID" maxlength="20" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter') compare()" />
+          </div>
+          <div class="input-shell">
+            <span class="input-icon">B</span>
+            <input type="text" id="cmp-id-b" placeholder="Friend's Student ID" maxlength="20" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter') compare()" />
+          </div>
+          <button class="search-btn" onclick="compare()">Compare</button>
+        </div>
+      </div>
+
+      <div id="status"></div>
+    </div>
+  </div>
+
+  <!-- Caution -->
+  <div class="caution-banner">
+    <span class="caution-icon">◇</span>
+    <div class="caution-body">
+      <span class="caution-title">Always verify manually</span>
+      <span class="caution-text">This tool may contain errors. Cross-check against the <strong>official Nile University schedule</strong> before your exams.</span>
+    </div>
+  </div>
+
+  <!-- Dynamic content -->
+  <div id="burnout"></div>
+  <div id="compare-section"></div>
+  <div id="results"></div>
+  <div id="heatmap"></div>
+  <div id="recovery"></div>
+  <div id="emotional"></div>
+
+  <!-- Contact -->
+  <div class="contact-wrap reveal">
+    <div class="sec-div" style="margin-bottom:1.2rem;">
+      <span class="sec-div-text">Contact</span>
+      <div class="sec-div-line"></div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-top">
+        <div class="contact-avatar">MO</div>
+        <div>
+          <div class="contact-name">Maya Othman</div>
+          <div class="contact-role">AI Sophomore · Nile University</div>
+        </div>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-grid">
+        <a class="contact-item" href="mailto:maya.mohamed@gmail.com">
+          <div class="contact-icon">✉</div>
+          <div class="contact-info">
+            <span class="contact-info-label">Email</span>
+            <span class="contact-info-value">maya.mohamed@gmail.com</span>
+          </div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-icon">◻</div>
+          <div class="contact-info">
+            <span class="contact-info-label">Phone</span>
+            <span class="contact-info-value">01017932142</span>
+          </div>
+        </div>
+        <a class="contact-item" href="https://www.linkedin.com/in/maya-othman-949113257" target="_blank" rel="noopener">
+          <div class="contact-icon">↗</div>
+          <div class="contact-info">
+            <span class="contact-info-label">LinkedIn</span>
+            <span class="contact-info-value">maya-othman</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>Data processed locally · IDs never sent to any server</footer>
+</div>
+
+<script>
+  // ══ STATE ══════════════════════════════════════════════════
+  let currentExams = [], tickInterval = null, currentMode = 'single';
+  const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+  // ══ SCROLL REVEAL ═══════════════════════════════════════════
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ══ UTILS ════════════════════════════════════════════════════
+  async function sha256(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str.trim().toLowerCase()));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+
+  let _db = null;
+  async function getDB() {
+    if (_db) return _db;
+    const res = await fetch('data.json');
+    if (!res.ok) throw new Error('Could not load data.json');
+    _db = await res.json(); return _db;
+  }
+
+  function setStatus(type, msg) {
+    const el = document.getElementById('status');
+    el.style.opacity = '0';
+    setTimeout(() => { el.className = type; el.textContent = msg; el.style.opacity = '1'; }, 150);
+  }
+
+  function examStart(e) { return new Date(`${e.date.replace(/^[A-Za-z]+,\s*/,'')} ${e.time.split('-')[0].trim()}`); }
+  function examEnd(e)   { return new Date(`${e.date.replace(/^[A-Za-z]+,\s*/,'')} ${e.time.split('-')[1].trim()}`); }
+  function durationMins(e) { return Math.round((examEnd(e) - examStart(e)) / 60000); }
+  function fmtDuration(m)  { const h=Math.floor(m/60),r=m%60; return r===0?`${h} hr`:`${h} hr ${r} min`; }
+  function toICS(d)        { return d.toISOString().replace(/[-:]/g,'').split('.')[0]; }
+  function dayKey(d)       { return d.toISOString().slice(0,10); }
+
+  function nextIdx(exams) {
+    const now = Date.now();
+    for (let i=0; i<exams.length; i++) if (examStart(exams[i]) > now) return i;
+    return -1;
+  }
+
+  // ══ MODE SWITCH ══════════════════════════════════════════════
+  function switchMode(mode) {
+    currentMode = mode;
+    document.querySelectorAll('.mode-tab').forEach((t,i) => t.classList.toggle('active', (i===0&&mode==='single')||(i===1&&mode==='compare')));
+    document.getElementById('mode-single').style.display  = mode==='single' ? '' : 'none';
+    document.getElementById('mode-compare').style.display = mode==='compare' ? '' : 'none';
+    ['burnout','compare-section','results','heatmap','recovery','emotional'].forEach(id => document.getElementById(id).innerHTML='');
+    document.getElementById('status').textContent = '';
+    clearInterval(tickInterval);
+    currentExams = [];
+    document.getElementById('panic-btn').classList.remove('visible');
+  }
+
+  // ══ SINGLE LOOKUP ════════════════════════════════════════════
+  async function lookup() {
+    const raw = document.getElementById('sid-input').value.trim();
+    if (!raw) { setStatus('error','Please enter your student ID.'); return; }
+
+    document.getElementById('results').innerHTML = `<div style="margin-bottom:2rem;"><div class="shimmer-card"></div><div class="shimmer-card" style="opacity:0.7"></div><div class="shimmer-card" style="opacity:0.45"></div></div>`;
+
+    try {
+      setStatus('loading', 'Looking up your schedule…');
+      const db = await getDB();
+      const hash = await sha256(raw);
+      let exams = db[hash];
+
+      if (!exams || exams.length === 0) {
+        setStatus('error', `No exams found for "${raw}". Double-check and try again.`);
+        ['burnout','compare-section','results','heatmap','recovery','emotional'].forEach(id => document.getElementById(id).innerHTML='');
+        clearInterval(tickInterval);
+        document.getElementById('panic-btn').classList.remove('visible');
+        return;
+      }
+
+      exams = exams.slice().sort((a,b) => examStart(a) - examStart(b));
+      currentExams = exams;
+      setStatus('ok', `Found ${exams.length} exam${exams.length>1?'s':''}  ✓`);
+      document.getElementById('compare-section').innerHTML = '';
+
+      renderBurnout(exams);
+      renderTable(exams, raw);
+      renderHeatmap(exams);
+      renderRecovery(exams);
+      renderEmotional(exams);
+
+      document.getElementById('panic-btn').classList.add('visible');
+
+      clearInterval(tickInterval);
+      tickInterval = setInterval(tick, 1000);
+      tick();
+    } catch(err) {
+      setStatus('error', 'Error: ' + err.message);
+      document.getElementById('results').innerHTML = '';
+    }
+  }
+
+  // ══ COMPARE ════════════════════════════════════════════════════
+  async function compare() {
+    const rawA = document.getElementById('cmp-id-a').value.trim();
+    const rawB = document.getElementById('cmp-id-b').value.trim();
+    if (!rawA || !rawB) { setStatus('error','Enter both student IDs.'); return; }
+    if (rawA === rawB)  { setStatus('error','Those are the same ID.'); return; }
+
+    try {
+      setStatus('loading', 'Comparing schedules…');
+      const db = await getDB();
+      const [hashA, hashB] = await Promise.all([sha256(rawA), sha256(rawB)]);
+      const examsA = (db[hashA] || []).slice().sort((a,b)=>examStart(a)-examStart(b));
+      const examsB = (db[hashB] || []).slice().sort((a,b)=>examStart(a)-examStart(b));
+
+      if (!examsA.length && !examsB.length) { setStatus('error','Neither ID found.'); return; }
+      if (!examsA.length) { setStatus('error',`No exams found for ID "${rawA}".`); return; }
+      if (!examsB.length) { setStatus('error',`No exams found for ID "${rawB}".`); return; }
+
+      setStatus('ok', `Loaded ${examsA.length} + ${examsB.length} exams ✓`);
+      ['burnout','results','heatmap','recovery','emotional'].forEach(id => document.getElementById(id).innerHTML='');
+      renderCompare(examsA, examsB, rawA, rawB);
+    } catch(err) {
+      setStatus('error', 'Error: ' + err.message);
+    }
+  }
+
+  function renderCompare(examsA, examsB, idA, idB) {
+    // Build day-keyed maps
+    const mapA = {}, mapB = {};
+    examsA.forEach(e => { const k=dayKey(examStart(e)); (mapA[k]=mapA[k]||[]).push(e); });
+    examsB.forEach(e => { const k=dayKey(examStart(e)); (mapB[k]=mapB[k]||[]).push(e); });
+
+    const allDays = [...new Set([...Object.keys(mapA),...Object.keys(mapB)])].sort();
+
+    // Shared exam days (both have at least one exam)
+    const sharedDays = allDays.filter(d => mapA[d] && mapB[d]);
+
+    // Study windows: a day where neither has an exam, between first and last exam
+    const firstDay = allDays[0], lastDay = allDays[allDays.length-1];
+    const studyWindows = [];
+    const c = new Date(firstDay); c.setDate(c.getDate()+1);
+    const last = new Date(lastDay);
+    while (c < last) {
+      const k = dayKey(c);
+      if (!mapA[k] && !mapB[k]) studyWindows.push(k);
+      c.setDate(c.getDate()+1);
+    }
+
+    // Consecutive shared exam days (burnout risk)
+    let maxConsecShared = 0, curS = 0;
+    sharedDays.forEach((d,i) => {
+      if (i===0) { curS=1; return; }
+      const prev=sharedDays[i-1], diff=Math.round((new Date(d)-new Date(prev))/86400000);
+      if (diff===1) { curS++; maxConsecShared=Math.max(maxConsecShared,curS); } else curS=1;
+    });
+    if (sharedDays.length===1) maxConsecShared=1;
+
+    const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function fmt(k) { const d=new Date(k); return `${DAY[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`; }
+
+    // Build timeline blocks
+    const dayBlocks = allDays.map(d => {
+      const aEx = mapA[d]||[], bEx = mapB[d]||[];
+      const isShared = aEx.length>0 && bEx.length>0;
+      const isBurnout = isShared && (aEx.length+bEx.length)>=3;
+      const tags = [];
+      if (isShared) tags.push(`<span class="cmp-tag shared-day">Shared exam day</span>`);
+      if (isBurnout) tags.push(`<span class="cmp-tag burnout-day">High load</span>`);
+
+      // Rows: interleave by time
+      const allEx = [
+        ...aEx.map(e=>({...e,who:'a'})),
+        ...bEx.map(e=>({...e,who:'b'}))
+      ].sort((x,y)=>examStart(x)-examStart(y));
+
+      // Study suggestion for the block
+      let studySugg = '';
+      if (isShared) {
+        const courses = [...new Set([...aEx.map(e=>e.course),...bEx.map(e=>e.course)])];
+        studySugg = `<div class="cmp-study-suggestion"><span class="cmp-study-icon">◈</span><span class="cmp-study-text">Group study day — you both have exams. Meet the night before to quiz each other on ${courses.join(' and ')}.</span></div>`;
+      }
+
+      // Find gaps between A's last exam and B's next, or vice versa, for study window
+      const hasGap = !isShared && (aEx.length>0 || bEx.length>0);
+      if (hasGap && !isShared) {
+        const freeFor = aEx.length>0 ? `${idB}` : `${idA}`;
+        const busyFor = aEx.length>0 ? `${idA}` : `${idB}`;
+        tags.push(`<span class="cmp-tag study-day">Free: ${freeFor}</span>`);
+        studySugg = `<div class="cmp-study-suggestion"><span class="cmp-study-icon">◇</span><span class="cmp-study-text">${freeFor} is free today — good window to help ${busyFor} review after their exam, or prep your own upcoming subjects.</span></div>`;
+      }
+
+      const rows = allEx.map(e => `
+        <div class="cmp-exam-row">
+          <div class="cmp-who ${e.who}">${e.who===('a')?idA.slice(-4):idB.slice(-4)}</div>
+          <div class="cmp-exam-course">${e.course}</div>
+          <div class="cmp-exam-time">${e.time}</div>
+        </div>`).join('');
+
+      return `
+        <div class="cmp-day-block">
+          <div class="cmp-day-header">
+            <span class="cmp-day-name">${fmt(d)}</span>
+            <div class="cmp-day-tags">${tags.join('')}</div>
+          </div>
+          <div class="cmp-exams">${rows}</div>
+          ${studySugg}
+        </div>`;
+    }).join('');
+
+    // Collective burnout warning
+    let burnoutHtml = '';
+    if (maxConsecShared >= 2 || sharedDays.length >= 3) {
+      burnoutHtml = `<div class="cmp-burnout-alert"><span class="cmp-burnout-icon">⚠</span><span class="cmp-burnout-text"><strong>Collective burnout risk:</strong> You both have overlapping exam days — ${sharedDays.length} shared exam day${sharedDays.length>1?'s':''}${maxConsecShared>=2?`, including ${maxConsecShared} consecutive`:''}. Support each other: check in, share notes, and don't both pull all-nighters on the same night.</span></div>`;
+    }
+
+    const el = document.getElementById('compare-section');
+    el.innerHTML = `
+      <div class="compare-wrap reveal">
+        <div class="sec-div"><span class="sec-div-text">Schedule Comparison</span><div class="sec-div-line"></div></div>
+        <div class="compare-summary">
+          <div class="cmp-stat">
+            <div class="cmp-stat-num shared">${sharedDays.length}</div>
+            <div class="cmp-stat-label">Shared exam days</div>
+            <div class="cmp-stat-sub">${sharedDays.length>0 ? 'Days to plan group study' : 'No overlapping exam days'}</div>
+          </div>
+          <div class="cmp-stat">
+            <div class="cmp-stat-num study">${studyWindows.length}</div>
+            <div class="cmp-stat-label">Free days (both)</div>
+            <div class="cmp-stat-sub">${studyWindows.length>0 ? 'Windows for group sessions' : 'Tight window — plan ahead'}</div>
+          </div>
+          <div class="cmp-stat">
+            <div class="cmp-stat-num warn">${examsA.length + examsB.length}</div>
+            <div class="cmp-stat-label">Total exams</div>
+            <div class="cmp-stat-sub">${idA.slice(-4)}: ${examsA.length} · ${idB.slice(-4)}: ${examsB.length}</div>
+          </div>
+        </div>
+        ${burnoutHtml}
+        <div style="margin-top:1.2rem;">
+          <div class="cmp-timeline">${dayBlocks}</div>
+        </div>
+        <div style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1rem;font-size:0.56rem;letter-spacing:0.12em;color:var(--text3);align-items:center;">
+          <span style="display:flex;align-items:center;gap:0.35rem;"><span class="cmp-who a" style="display:inline-flex;width:28px;height:18px;border-radius:4px;">${idA.slice(-4)}</span> ${idA}</span>
+          <span style="display:flex;align-items:center;gap:0.35rem;"><span class="cmp-who b" style="display:inline-flex;width:28px;height:18px;border-radius:4px;">${idB.slice(-4)}</span> ${idB}</span>
+        </div>
+      </div>`;
+    observer.observe(el.querySelector('.reveal'));
+  }
+
+  // ══ BURNOUT DETECTOR ══════════════════════════════════════════
+  function renderBurnout(exams) {
+    const examDays = new Set(exams.map(e => dayKey(examStart(e))));
+    const sorted   = [...examDays].sort();
+    let maxConsec = 1, cur = 1;
+    for (let i=1; i<sorted.length; i++) {
+      const diff = Math.round((new Date(sorted[i]) - new Date(sorted[i-1])) / 86400000);
+      if (diff === 1) { cur++; maxConsec = Math.max(maxConsec, cur); } else cur = 1;
+    }
+    let back2back = exams.some((e,i) => i < exams.length-1 && (examStart(exams[i+1]) - examEnd(e)) < 86400000);
+    const span = exams.length > 1 ? Math.ceil((examStart(exams[exams.length-1]) - examStart(exams[0])) / 86400000) + 1 : 1;
+    let level, icon, title, msg, tips;
+    if (maxConsec >= 3 || back2back) {
+      level='warn'; icon='⚠'; title='High workload detected';
+      const r=[];
+      if (back2back) r.push('back-to-back exams within 24 hours');
+      if (maxConsec>=3) r.push(`${maxConsec} consecutive exam days`);
+      msg = r.map(x=>x[0].toUpperCase()+x.slice(1)).join(' · ') + '. Start preparation early and protect your sleep.';
+      tips = ['7+ hrs sleep', 'Prep overlapping courses now', 'Eat before exams'];
+    } else if (maxConsec===2 || exams.length>=4) {
+      level='caution'; icon='◈'; title='Moderate workload';
+      msg = `${exams.length} exams across ${span} days. Manageable — but don't leave any course unprepared.`;
+      tips = ['Space revision daily', 'Don\'t skip breaks', '7+ hrs sleep'];
+    } else {
+      level='ok'; icon='◇'; title='Schedule looks manageable';
+      msg = `${exams.length} exam${exams.length>1?'s':''} with good spacing. Use the gaps well.`;
+      tips = ['Review early', 'Sleep well before each exam'];
+    }
+    const el = document.getElementById('burnout');
+    el.innerHTML = `
+      <div class="burnout-wrap reveal">
+        <div class="sec-div"><span class="sec-div-text">Workload Analysis</span><div class="sec-div-line"></div></div>
+        <div class="burnout-card ${level}">
+          <div class="burnout-icon-wrap">${icon}</div>
+          <div class="burnout-body">
+            <div class="burnout-title">${title}</div>
+            <div class="burnout-msg">${msg}</div>
+            <div class="burnout-tips">${tips.map(t=>`<span class="burnout-tip">${t}</span>`).join('')}</div>
+          </div>
+        </div>
+      </div>`;
+    observer.observe(el.querySelector('.reveal'));
+  }
+
+  // ══ URGENCY SCORE ══════════════════════════════════════════════
+  function urgency(exam, idx, exams) {
+    const now = Date.now(), start = examStart(exam).getTime();
+    const daysUntil = (start - now) / 86400000;
+    if (daysUntil < 0) return { level:'low', label:'Passed' };
+    const prepDays = idx === 0 ? daysUntil : (start - examEnd(exams[idx-1]).getTime()) / 86400000;
+    if (daysUntil <= 1)                    return { level:'critical', label:'Critical' };
+    if (daysUntil <= 3 || prepDays < 1.5)  return { level:'high',     label:'High' };
+    if (daysUntil <= 6 || prepDays < 3)    return { level:'medium',   label:'Medium' };
+    return                                        { level:'low',      label:'Low' };
+  }
+
+  // ══ TABLE → ANIMATED CARDS ══════════════════════════════════════
+  function renderTable(exams, id) {
+    const ni = nextIdx(exams);
+    const cards = exams.map((e,i) => {
+      const isNext = i === ni;
+      const urg    = urgency(e, i, exams);
+      return `
+        <div class="exam-card${isNext?' next-exam':''}" style="transition-delay:${i*60}ms">
+          <div class="card-num">${String(i+1).padStart(2,'0')}</div>
+          <div class="card-course">
+            <div class="course-tag">
+              ${isNext ? '<span class="next-pip"></span>' : ''}
+              ${e.course}
+              ${isNext ? '<span class="next-label">Next</span>' : ''}
+            </div>
+            <div><span class="urgency-pill ${urg.level}">${urg.label}</span></div>
+          </div>
+          <div class="card-date">
+            <div class="date-main">${e.date}</div>
+            <div class="date-time">${e.time}</div>
+            <div class="date-dur">${fmtDuration(durationMins(e))} · Room ${e.room}</div>
+          </div>
+          <div class="card-cd">
+            <div class="cd-wrap" data-idx="${i}">
+              <span class="cd-label">—</span>
+              <span class="cd-value">—</span>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+    document.getElementById('results').innerHTML = `
+      <div style="margin-bottom:2rem;">
+        <div class="result-header">
+          <span class="result-title">Schedule for <span>${id}</span></span>
+          <div class="result-actions">
+            <span class="badge">${exams.length} Exam${exams.length>1?'s':''}</span>
+            <button class="btn-ics" onclick="downloadICS()">＋ Add to Calendar</button>
+          </div>
+        </div>
+        <div class="exam-list">${cards}</div>
+      </div>`;
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.exam-card').forEach((card, i) => {
+        setTimeout(() => card.classList.add('visible'), i * 70);
+      });
+    });
+  }
+
+  // ══ LIVE COUNTDOWN ════════════════════════════════════════════
+  function fmtCountdown(ms) {
+    const s=Math.floor(ms/1000), d=Math.floor(s/86400);
+    const h=Math.floor((s%86400)/3600), m=Math.floor((s%3600)/60), sec=s%60;
+    if (d>0) return `${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m`;
+    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+  }
+
+  function tick() {
+    const now = Date.now();
+    document.querySelectorAll('.cd-wrap[data-idx]').forEach(el => {
+      const e = currentExams[+el.dataset.idx]; if (!e) return;
+      const start=examStart(e).getTime(), end=examEnd(e).getTime();
+      const lbl=el.querySelector('.cd-label'), val=el.querySelector('.cd-value');
+      el.className = 'cd-wrap';
+      if (now >= end) { el.classList.add('state-passed'); lbl.textContent=''; val.textContent='Passed'; return; }
+      if (now >= start) { el.classList.add('state-live'); lbl.textContent='● In progress'; val.textContent=`${Math.ceil((end-now)/60000)} min left`; return; }
+      const diff=start-now, days=Math.ceil(diff/86400000);
+      if (diff < 86400000)    { el.classList.add('state-today');    lbl.textContent='Today'; }
+      else if (days <= 2)     { el.classList.add('state-tomorrow'); lbl.textContent='Tomorrow'; }
+      else                    { el.classList.add('state-upcoming'); lbl.textContent=`In ${days} days`; }
+      val.textContent = fmtCountdown(diff);
+    });
+    // Panic mode countdown
+    const pcd = document.getElementById('panic-cd');
+    if (pcd && currentExams.length > 0) {
+      const ni = nextIdx(currentExams);
+      if (ni >= 0) { const e=currentExams[ni]; const diff=examStart(e).getTime()-now; pcd.textContent = diff>0 ? fmtCountdown(diff) : 'Starting now'; }
+    }
+  }
+
+  // ══ HEATMAP ════════════════════════════════════════════════════
+  function renderHeatmap(exams) {
+    const countByDay = {};
+    exams.forEach(e => { const k=dayKey(examStart(e)); countByDay[k]=(countByDay[k]||0)+1; });
+    const first=new Date(examStart(exams[0])); first.setHours(0,0,0,0);
+    const last =new Date(examStart(exams[exams.length-1])); last.setHours(0,0,0,0);
+    const days=[]; const c=new Date(first);
+    while (c<=last) { days.push(new Date(c)); c.setDate(c.getDate()+1); }
+    const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const cells = days.map(d => {
+      const k=dayKey(d), count=countByDay[k]||0;
+      const level=count===0?0:count===1?1:count===2?2:3;
+      const emoji=count===0?'·':count===1?'◆':count===2?'◈':'☠';
+      return `<div class="hm-day"><div class="hm-cell level-${level}" title="${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}${count>0?' · '+count+' exam'+(count>1?'s':''):''}">
+        ${count>0?`<span class="hm-count">${count}</span>`:''}${emoji}</div>
+        <div class="hm-label">${DAY[d.getDay()]} ${d.getDate()}</div></div>`;
+    }).join('');
+    const el = document.getElementById('heatmap');
+    el.innerHTML = `<div style="margin-bottom:2rem;" class="reveal"><div class="sec-div"><span class="sec-div-text">Week Intensity Map</span><div class="sec-div-line"></div></div><div class="heatmap-shell"><div class="hm-grid">${cells}</div><div class="hm-legend"><div class="hm-leg-item"><div class="hm-dot level-0"></div>Free</div><div class="hm-leg-item"><div class="hm-dot level-1"></div>1 exam</div><div class="hm-leg-item"><div class="hm-dot level-2"></div>2 exams</div><div class="hm-leg-item"><div class="hm-dot level-3"></div>3+ exams</div></div></div></div>`;
+    observer.observe(el.querySelector('.reveal'));
+  }
+
+  // ══ RECOVERY ══════════════════════════════════════════════════
+  function renderRecovery(exams) {
+    if (exams.length < 2) { document.getElementById('recovery').innerHTML=''; return; }
+    const classify = d => d<=1?'tight':d<=3?'normal':'rest';
+    const advice = (d, from, to) => {
+      if (d===0) return `Back-to-back with <em>${to.course}</em>. Prepare ${to.course} before ${from.course} day — zero buffer.`;
+      if (d===1) return `One day before <em>${to.course}</em>. Light review tonight, sleep early.`;
+      if (d===2) return `Two days before <em>${to.course}</em>. Rest day one, focused revision day two.`;
+      if (d===3) return `Three days before <em>${to.course}</em>. Rest then spaced review on days two and three.`;
+      return `${d} free days before <em>${to.course}</em>. Good prep window — space it out, don't cram.`;
+    };
+    const cards = [];
+    for (let i=0; i<exams.length-1; i++) {
+      const d=Math.max(0, Math.floor((examStart(exams[i+1])-examEnd(exams[i]))/86400000));
+      cards.push(`<div class="rc ${classify(d)}"><div class="rc-accent"></div><div class="rc-gap"><div class="rc-gap-num">${d}</div><div class="rc-gap-unit">${d===1?'day free':'days free'}</div></div><div class="rc-body"><div class="rc-between">After <strong>${exams[i].course}</strong> → before <strong>${exams[i+1].course}</strong></div><div class="rc-advice">${advice(d,exams[i],exams[i+1])}</div></div></div>`);
+    }
+    const el = document.getElementById('recovery');
+    el.innerHTML = `<div class="recovery-wrap reveal"><div class="sec-div"><span class="sec-div-text">Recovery &amp; Prep Windows</span><div class="sec-div-line"></div></div>${cards.join('')}</div>`;
+    observer.observe(el.querySelector('.reveal'));
+  }
+
+  // ══ EMOTIONAL SUPPORT ══════════════════════════════════════════
+  function renderEmotional(exams) {
+    const now=Date.now();
+    const upcoming=exams.filter(e=>examStart(e)>now);
+    const passed=exams.filter(e=>examStart(e)<=now);
+    const next=upcoming[0];
+    let glyph, headline, detail;
+    if (upcoming.length===0) { glyph='✦'; headline='You made it through all of them.'; detail='Every exam is done. Whatever happens, you showed up — that counts. Rest now.'; }
+    else if (upcoming.length===exams.length) {
+      const d=Math.ceil((examStart(next)-now)/86400000);
+      if (d<=2) { glyph='◈'; headline='It starts very soon.'; detail=`${next.course} is your first. Take a breath — preparation now matters more than panic.`; }
+      else { glyph='◇'; headline='You still have time.'; detail=`First exam is in ${d} days. A real window — use it calmly, not frantically.`; }
+    } else if (upcoming.length===1) { glyph='◆'; headline='Almost there — one exam left.'; detail=`${passed.length} down, just ${next.course} to go. The hardest part is behind you. Finish strong.`; }
+    else if (upcoming.length <= Math.ceil(exams.length/2)) { glyph='◈'; headline='Past the halfway point.'; detail=`${passed.length} done, ${upcoming.length} remaining. You're in the second half — keep the momentum.`; }
+    else {
+      const density = new Set(upcoming.map(e=>dayKey(examStart(e)))).size / Math.max(Math.ceil((examStart(upcoming[upcoming.length-1])-now)/86400000),1);
+      if (density>0.5) { glyph='◈'; headline='Heavy stretch ahead — pace yourself.'; detail=`${upcoming.length} exams in the coming days. Don't leave revision until the night before.`; }
+      else { glyph='◇'; headline=`${upcoming.length} exams to go. You can handle this.`; detail='They\'re spread out — there\'s space to breathe. One at a time.'; }
+    }
+    const el = document.getElementById('emotional');
+    el.innerHTML = `<div class="emotional-wrap reveal"><div class="emotional-card"><div class="emotional-glyph">${glyph}</div><div class="emotional-body"><div class="emotional-headline">${headline}</div><div class="emotional-detail">${detail}</div></div></div></div>`;
+    observer.observe(el.querySelector('.reveal'));
+  }
+
+  // ══ PANIC MODE ════════════════════════════════════════════════
+  function enterPanic() {
+    if (!currentExams.length) return;
+    const now = Date.now();
+    const upcoming = currentExams.filter(e => examStart(e) > now);
+    const next = upcoming[0];
+
+    // Next exam block
+    const nextBlock = document.getElementById('panic-next-exam-block');
+    if (next) {
+      const diff = examStart(next).getTime() - now;
+      nextBlock.innerHTML = `
+        <span class="panic-next-label">Your next exam</span>
+        <div class="panic-next-course">${next.course}</div>
+        <div class="panic-next-when">${next.date} · ${next.time} · Room ${next.room}</div>
+        <div class="panic-next-cd" id="panic-cd">${fmtCountdown(diff)}</div>`;
+    } else {
+      nextBlock.innerHTML = `<span class="panic-next-label">All exams complete</span><div class="panic-next-course" style="font-size:1.4rem;">You're done. Rest.</div>`;
+    }
+
+    // Top 3 priorities: next 3 upcoming exams
+    const top3 = upcoming.slice(0, 3);
+    const prioEl = document.getElementById('panic-priorities');
+    if (top3.length === 0) {
+      prioEl.innerHTML = `<div class="panic-priority"><div class="panic-prio-body"><div class="panic-prio-course">No exams remaining</div><div class="panic-prio-action">You've finished everything. Rest is the priority now.</div></div></div>`;
+    } else {
+      const actions = ['Focus here first — it\'s your most immediate exam.','Start reviewing after the first one — don\'t ignore it.','Keep it in the back of your mind; don\'t cram at the last minute.'];
+      prioEl.innerHTML = top3.map((e,i) => {
+        const d = Math.ceil((examStart(e).getTime()-now)/86400000);
+        const when = d===0?'Today':d===1?'Tomorrow':`In ${d} days`;
+        return `<div class="panic-priority"><div class="panic-prio-num">${i+1}</div><div class="panic-prio-body"><div class="panic-prio-course">${e.course}</div><div class="panic-prio-when">${when} · ${e.date} · ${e.time}</div><div class="panic-prio-action">${actions[i]||''}</div></div></div>`;
+      }).join('');
+    }
+
+    // Reassurance messages
+    const msgs = [
+      'The exam is testing your preparation, not your worth.',
+      'You know more than you think you do. Trust your work.',
+      'Everyone around you is feeling this too. You\'re not alone.',
+      'One exam at a time. Just this one, right now.',
+      'Anxiety means you care. That\'s actually a good thing.',
+      'You\'ve made it through hard things before. This is one more.'
+    ];
+    document.getElementById('panic-message-text').textContent = msgs[Math.floor(Math.random()*msgs.length)];
+
+    document.getElementById('panic-overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function exitPanic() {
+    document.getElementById('panic-overlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // Close on Escape
+  document.addEventListener('keydown', e => { if (e.key==='Escape') exitPanic(); });
+
+  // ══ ICS EXPORT ═════════════════════════════════════════════════
+  function downloadICS() {
+    const id=document.getElementById('sid-input').value.trim();
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NU Exam Schedule//EN','CALSCALE:GREGORIAN'];
+    currentExams.forEach(e=>{
+      lines.push('BEGIN:VEVENT',`UID:${id}-${e.course}@nu-exams`,
+        `SUMMARY:${e.course} Final`,
+        `DTSTART;TZID=Africa/Cairo:${toICS(examStart(e))}`,
+        `DTEND;TZID=Africa/Cairo:${toICS(examEnd(e))}`,
+        `LOCATION:Room ${e.room}`,'END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));
+    a.download=`nu-finals-${id}.ics`; a.click();
+  }
+</script>
+</body>
+</html>
